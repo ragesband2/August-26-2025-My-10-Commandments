@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Commandments Table</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f5f5dc;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .clearbook {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .cover {
+            background: linear-gradient(135deg, #e6d7a8, #d4af37);
+            color: #333;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .cover h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f8f8f8;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .commandment-text {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .commandment-text:hover {
+            color: #007bff;
+            transform: translateX(5px);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        @media (max-width: 600px) {
+            .clearbook {
+                margin: 10px;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="clearbook">
+        <div class="cover">
+            <h1>My 10 Commandments</h1>
+        </div>
+        <div class="content">
+            <table id="commandmentsTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Commandment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="commandment-text">Use Clearbook to store important documents so they don't get lost (school, work, elsewhere)</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="commandment-text">Be faithful always; what's left behind brings new opportunities</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="commandment-text">Laundry basket stays in dorm; collect all dirty clothes weekly for washing</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="commandment-text">Take Levothyroxine medication once daily without fail</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="commandment-text">For mental health concerns related to polygamy, consult guidance counselor</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="commandment-text">Saturday 8am: Take meds first, then pack belongings including dirty laundry for Wednesday</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="commandment-text">Saturday 8:30am: Change bedsheets, pillowcases, and blanket covers</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="commandment-text">By 9am Saturday: Complete packing of all personal items</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td class="commandment-text">Friday nights: Bathe before bedtime for proper hygiene</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="commandment-text">Click any word in the table to hear it spoken aloud by AI voice</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="footer">
+                Keep these commandments close to your heart
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+
+        // Get all commandment texts
+        const commandmentTexts = document.querySelectorAll('.commandment-text');
+
+        // Add click event listeners
+        commandmentTexts.forEach(text => {
+            text.addEventListener('click', function() {
+                // Cancel any ongoing speech
+                synth.cancel();
+                
+                // Split text into words and speak each word individually
+                const words = this.textContent.split(' ');
+                let currentIndex = 0;
+                
+                function speakNextWord() {
+                    if (currentIndex < words.length) {
+                        const utterance = new SpeechSynthesisUtterance(words[currentIndex]);
+                        utterance.rate = 0.8;
+                        utterance.pitch = 1;
+                        utterance.volume = 1;
+                        
+                        utterance.onend = function() {
+                            currentIndex++;
+                            setTimeout(speakNextWord, 200); // Small delay between words
+                        };
+                        
+                        synth.speak(utterance);
+                    }
+                }
+                
+                speakNextWord();
+            });
+        });
+
+        // Optional: Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                synth.cancel(); // Stop speaking when Escape is pressed
+            }
+        });
+    </script>
+</body>
+</html>
